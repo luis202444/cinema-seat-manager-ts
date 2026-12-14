@@ -20,5 +20,18 @@ function crearSala(): number[][] {
   }
   return sala;
 } 
-console.log(crearSala());
+// Muestra la sala en la consola: X = ocupado, L = libre
+function mostrarSala(sala: number[][]): void {
+  for (let fila = 0; fila < sala.length; fila++) {
+    console.log("F" + fila + ":");
+  for (let asiento = 0; asiento < sala[fila].length; asiento++) {
+    if (sala[1][asiento] === ___) {
+      linea = linea + "X";
+  } else {
+      linea = linea + "L"
+  }
+}
+console.log(linea);
+let miSala = crearSala();
+mostrarSala(miSala);
 export {};
