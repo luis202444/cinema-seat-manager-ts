@@ -39,7 +39,18 @@ function mostrarSala(sala: number[][]): void {
 console.log(linea);
   }
 }
+// Reserva un asiento si está libre. Devuelve un mensaje con el resultado
+function reservarAsiento(sala:number[][], fila: number, columna: number): string {
+  if (sala[fila][columna] === 1) {
+    return "lo siento, el asiento ya está ocupado";
+ } else {
+    sala[fila][columna] = 1; 
+    return "¡reserva confirmada!"
+ }
+}
+
 let miSala = crearSala();
-miSala[1][2] = 1;
+console.log(reservarAsiento(miSala,1, 2));
+console.log(reservarAsiento(miSala,1, 2));
 mostrarSala(miSala);
 export {};
