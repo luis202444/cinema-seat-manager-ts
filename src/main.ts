@@ -48,9 +48,24 @@ function reservarAsiento(sala:number[][], fila: number, columna: number): string
     return "¡reserva confirmada!"
  }
 }
-
+// Cuenta cuántos asientos hay libres y cuántos ocupados. Devuelve [libres, ocupados]
+function contarAsientos(sala: number[][]): number[] {
+  let libres = 0;                       // hoja de libres: ¿con qué número empieza?
+  let ocupados = 0;                     // hoja de ocupados: ¿con qué número empieza?
+  for (let fila = 0; fila < sala.length; fila++) {
+    for (let columna = 0; columna < sala[fila].length; columna++) {
+      if (sala[fila][columna] ===1) {  // ¿qué número es "ocupado"?
+        ocupados = ocupados + 1;
+      } else {
+        libres = libres + 1;                     // igual que la línea de ocupados, pero con libres
+      }
+    }
+  }
+  return [libres, ocupados];              // entrego las dos hojas
+}
 let miSala = crearSala();
 console.log(reservarAsiento(miSala,1, 2));
 console.log(reservarAsiento(miSala,1, 2));
 mostrarSala(miSala);
+console.log(contarAsientos(miSala));
 export {};
