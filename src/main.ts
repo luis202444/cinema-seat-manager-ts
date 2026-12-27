@@ -63,9 +63,21 @@ function contarAsientos(sala: number[][]): number[] {
   }
   return [libres, ocupados];              // entrego las dos hojas
 }
+// Busca los primeros 2 asientos libres juntos en la misma fila
+function buscarDosJuntos(sala: number[][]): string {
+  for (let fila = 0; fila < sala.length; fila++) {
+    for (let columna = 0; columna < sala[fila].length - 1; columna++) {
+      if (sala[fila][columna] === 0 && sala[fila][columna + 1] === 0) {
+        return "Hay dos asientos libres juntos en la fila " + fila + ", columnas " + columna + " y " + (columna + 1);
+      }
+    }
+  }
+  return "lo siento, no hay dos puestos juntos libres"; 
+}
 let miSala = crearSala();
 console.log(reservarAsiento(miSala,1, 2));
 console.log(reservarAsiento(miSala,1, 2));
 mostrarSala(miSala);
 console.log(contarAsientos(miSala));
+console.log(buscarDosJuntos(miSala));
 export {};
