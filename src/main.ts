@@ -74,10 +74,36 @@ function buscarDosJuntos(sala: number[][]): string {
   }
   return "lo siento, no hay dos puestos juntos libres"; 
 }
-let miSala = crearSala();
-console.log(reservarAsiento(miSala,1, 2));
-console.log(reservarAsiento(miSala,1, 2));
-mostrarSala(miSala);
-console.log(contarAsientos(miSala));
-console.log(buscarDosJuntos(miSala));
+// Muestra una sala con un título y sus resultados
+function probarSala(titulo: string, sala: number[][]): void {
+  console.log("===== " + titulo + " =====");
+  mostrarSala(sala);
+  console.log(contarAsientos(sala));   // la función que cuenta libres y ocupados
+  console.log(buscarDosJuntos(sala));   // la función que busca dos asientos juntos
+}
+// Crea una sala con todos los asientos ocupados
+function crearSalaLlena(): number[][] {
+  let sala = crearSala();
+  for (let fila = 0; fila < sala.length; fila++) {
+    for (let columna = 0; columna < sala[fila].length; columna++) {
+      reservarAsiento(sala,fila,columna);
+    }
+  }
+  return sala;
+}
+let sala2 = crearSala();
+reservarAsiento(sala2, 0, 0);
+reservarAsiento(sala2, 0, 1);
+reservarAsiento(sala2, 0, 2);
+reservarAsiento(sala2, 3, 4);
+probarSala("2. Sala a medias", sala2);
+probarSala("1. Sala vacía", crearSala());
+let sala3 = crearSalaLlena();
+sala3[0][3] = 0;
+sala3[2][7] = 0;
+sala3[5][0] = 0;
+probarSala("3. Casi llena, solo asientos sueltos", sala3);
+
+probarSala("4. Sala llena", crearSalaLlena());
 export {};
+
